@@ -129,7 +129,7 @@ where
         T: IntoIterator<Item = I::Item>,
         T::IntoIter: DoubleEndedIterator,
     {
-        let mut this = ManuallyDrop::new(self);
+        let mut this = NoRollback::new(self);
 
         // SAFETY: all elements are initialized by peek_many
         let peeked = unsafe { core::ptr::read(this.data.as_ptr().cast::<[I::Item; N]>()) };

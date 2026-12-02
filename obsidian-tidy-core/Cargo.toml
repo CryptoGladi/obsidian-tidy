@@ -12,11 +12,11 @@ directories = "6.0"
 obsidian-parser.workspace = true
 serde.workspace = true
 thiserror.workspace = true
-tracing.workspace = true
-erased-serde.workspace = true
-strum.workspace = true
-derive_more.workspace = true
-serde_json.workspace = true        # TODO Add features for test and bench
+tracing = { workspace = true, features = ["attributes"] }
+erased-serde = { workspace = true, features = ["alloc"] }
+strum = { workspace = true, features = ["derive"] }
+derive_more = { workspace = true, features = ["is_variant"] }
+serde_json = { workspace = true, features = ["alloc"] }
 static_assertions.workspace = true
 inventory.workspace = true
 
